@@ -4,6 +4,7 @@ import org.openclover.runtime.api.CloverException;
 import org.openclover.core.CloverDatabase;
 import org.openclover.core.CoverageDataSpec;
 import org.openclover.core.api.registry.TestCaseInfo;
+import org.openclover.core.registry.entities.FullTestCaseInfo;
 import org.openclover.core.optimization.Snapshot;
 
 import java.io.IOException;
@@ -40,7 +41,7 @@ public class SnapshotHacking {
                 // our test lasted 1 milisecond (it's used for ordering tests)
                 long duration = 1;
                 // our test has failed
-                tci.setFailure(true);
+                ((FullTestCaseInfo) tci).setFailure(true);
                 // update snapshot
                 snapshot.updatePerTestInfo(db, tci, duration);
             }
