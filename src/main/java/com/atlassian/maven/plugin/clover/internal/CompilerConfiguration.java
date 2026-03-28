@@ -44,4 +44,6 @@ public interface CompilerConfiguration extends CloverConfiguration {
     TestSources getTestSources();
 
     boolean isRecordTestResults();
+
+    boolean isUseJavaParser();
 }

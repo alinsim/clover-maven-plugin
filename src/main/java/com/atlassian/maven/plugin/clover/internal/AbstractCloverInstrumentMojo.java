@@ -17,7 +17,12 @@ import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileReader;
 import java.io.IOException;
-import java.util.*;
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 
 /**
  * Common settings for clover:instr / clover:setup MOJOs.
@@ -176,6 +181,17 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
      */
     @Parameter(property = "maven.clover.instrumentLambda", defaultValue = "none")
     private String instrumentLambda;
+
+    /**
+     * <p>Whether to use JavaParser-based instrumentation (default) or legacy ANTLR-based instrumentation.</p>
+     * <p>JavaParser supports modern Java syntax (records, sealed classes, text blocks, pattern matching)
+     * and tracks Java language releases automatically. The legacy ANTLR backend is retained for
+     * backwards compatibility but is no longer maintained.</p>
+     *
+     * @since 5.0.0
+     */
+    @Parameter(property = "maven.clover.useJavaParser", defaultValue = "true")
+    private boolean useJavaParser = true;
 
     /**
      * <p>Which Java language level Clover shall use to parse sources. Valid values are: 8-17.</p>
@@ -445,6 +461,11 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
     }
 
     @Override
+    public boolean isUseJavaParser() {
+        return useJavaParser;
+    }
+
+    @Override
     public String getJdk() {
         return this.jdk;
     }
@@ -494,6 +515,10 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
     private static final String DISABLING_PROTECTION_MSG =
             "You can also disable repository pollution protection (-Dmaven.clover.repositoryPollutionProtection=false) if this is intentional.";
 
+    private static final String FIX_HINT_PREFIX = "In order to fix this: \n";
+
+    private static final String FIX_HINT_VERIFY = " - run a build till the 'verify' phase (the latest)\n";
+
     /**
      * Read list of file paths to exclude/include from file
      *
@@ -520,14 +545,14 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
      * Check if the build life cycle contains the 'install' phase.
      * 
      * @param lifecycleAnalyzer analyser
-     * @throws org.apache.maven.plugin.MojoExecutionException if 'install' phase is present
+     * @throws MojoExecutionException if 'install' phase is present
      */
     protected void failIfInstallPhaseIsPresent(final BuildLifecycleAnalyzer lifecycleAnalyzer) throws MojoExecutionException {
         if (lifecycleAnalyzer.isInstallPresent() && (!useCloverClassifier || !shouldRedirectArtifacts())) {
             throw new MojoExecutionException(PROTECTION_ENABLED_MSG
                     + "Your build runs 'install' phase which can put instrumented JARs into ~/.m2 local cache. "
-                    + "In order to fix this: \n"
-                    + " - run a build till the 'verify' phase (the latest)\n"
+                    + FIX_HINT_PREFIX
+                    + FIX_HINT_VERIFY
                     + " - check if some build plug-in does not fork a parallel build cycle which runs till the 'install' phase\n"
                     + DISABLING_PROTECTION_MSG);
         }
@@ -537,14 +562,14 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
      * Check if the build life cycle contains the 'deploy' phase.
      *
      * @param lifecycleAnalyzer analyser
-     * @throws org.apache.maven.plugin.MojoExecutionException if 'deploy' phase is present
+     * @throws MojoExecutionException if 'deploy' phase is present
      */
     protected void failIfDeployPhaseIsPresent(final BuildLifecycleAnalyzer lifecycleAnalyzer) throws MojoExecutionException {
         if (lifecycleAnalyzer.isDeployPresent() && (!useCloverClassifier || !shouldRedirectArtifacts())) {
             throw new MojoExecutionException(PROTECTION_ENABLED_MSG
                     + "Your build runs 'deploy' phase which can upload instrumented JARs into your repository. "
-                    + "In order to fix this: \n"
-                    + " - run a build till the 'verify' phase (the latest)\n"
+                    + FIX_HINT_PREFIX
+                    + FIX_HINT_VERIFY
                     + " - check if some build plug-in does not fork a parallel build cycle which runs till the 'deploy' phase\n"
                     + DISABLING_PROTECTION_MSG);
         }
@@ -555,7 +580,7 @@ public abstract class AbstractCloverInstrumentMojo extends AbstractCloverMojo im
      * If a custom classifier is present then adding a second 'clover' classifier may not work correctly
      * as Maven does not support multiple classifiers.
      *
-     * @throws org.apache.maven.plugin.MojoExecutionException if custom classifier is present
+     * @throws MojoExecutionException if custom classifier is present
      */
     protected void failIfCustomClassifierIsPresent() throws MojoExecutionException {
         final String classifier = getProject().getArtifact().getClassifier();
