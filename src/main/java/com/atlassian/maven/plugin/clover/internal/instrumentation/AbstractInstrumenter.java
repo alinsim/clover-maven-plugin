@@ -308,7 +308,7 @@ public abstract class AbstractInstrumenter {
     }
 
     /**
-     * See com.atlassian.clover.cmdline.CloverInstrArgProcessors#MethodWithMetricsContext in clover-core
+     * See org.openclover.core.cmdline.CloverInstrArgProcessors#MethodWithMetricsContext in clover-core
      *
      * @param parameters commandline parameters to be modified
      * @param contexts set of method contexts
@@ -330,11 +330,11 @@ public abstract class AbstractInstrumenter {
     /**
      * See in clover-core:
      * <ul>
-     *     <li>com.atlassian.clover.cmdline.CloverInstrArgProcessors#TestSourceRoot</li>
-     *     <li>com.atlassian.clover.cmdline.CloverInstrArgProcessors#TestSourceIncludes</li>
-     *     <li>com.atlassian.clover.cmdline.CloverInstrArgProcessors#TestSourceExcludes</li>
-     *     <li>com.atlassian.clover.cmdline.CloverInstrArgProcessors#TestSourceClass</li>
-     *     <li>com.atlassian.clover.cmdline.CloverInstrArgProcessors#TestSourceMethod</li>
+     *     <li>org.openclover.core.cmdline.CloverInstrArgProcessors#TestSourceRoot</li>
+     *     <li>org.openclover.core.cmdline.CloverInstrArgProcessors#TestSourceIncludes</li>
+     *     <li>org.openclover.core.cmdline.CloverInstrArgProcessors#TestSourceExcludes</li>
+     *     <li>org.openclover.core.cmdline.CloverInstrArgProcessors#TestSourceClass</li>
+     *     <li>org.openclover.core.cmdline.CloverInstrArgProcessors#TestSourceMethod</li>
      * </ul>
      *
      * @param parameters commandline parameters to be modified

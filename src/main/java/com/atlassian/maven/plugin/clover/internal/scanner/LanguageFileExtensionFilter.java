@@ -48,7 +48,7 @@ public abstract class LanguageFileExtensionFilter implements LanguageFileFilter 
     /**
      * Filter accepting Java sources only.
      *
-     * @see com.atlassian.clover.spi.lang.Language.Builtin#JAVA
+     * @see Language.Builtin#JAVA
      */
     public static final LanguageFileFilter JAVA_LANGUAGE = new LanguageFileExtensionFilter() {
         @Override
