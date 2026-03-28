@@ -19,9 +19,9 @@ package com.atlassian.maven.plugin.clover;
  * under the License.
  */
 
-import com.atlassian.clover.ant.groovy.GroovycSupport;
-import com.atlassian.clover.cfg.instr.InstrumentationConfig;
-import com.atlassian.clover.remote.DistributedConfig;
+import org.openclover.ant.groovy.GroovycSupport;
+import org.openclover.core.cfg.instr.InstrumentationConfig;
+import org.openclover.runtime.remote.DistributedConfig;
 import com.atlassian.maven.plugin.clover.internal.AbstractCloverInstrumentMojo;
 import com.atlassian.maven.plugin.clover.internal.CompilerConfiguration;
 import com.atlassian.maven.plugin.clover.internal.instrumentation.MainInstrumenter;

@@ -29,8 +29,8 @@ import com.atlassian.maven.plugin.clover.internal.AbstractCloverMojo;
 
 import java.io.File;
 
-import com.atlassian.clover.cfg.Interval;
-import com.atlassian.clover.ant.tasks.CloverMergeTask;
+import org.openclover.core.cfg.Interval;
+import org.openclover.ant.tasks.CloverMergeTask;
 
 /**
  * Merge arbitrary number of clover databases into one.

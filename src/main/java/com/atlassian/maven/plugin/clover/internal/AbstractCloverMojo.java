@@ -19,7 +19,7 @@ package com.atlassian.maven.plugin.clover.internal;
  * under the License.
  */
 
-import com.atlassian.clover.util.FileUtils;
+import org.openclover.core.util.FileUtils;
 import org.apache.maven.plugin.AbstractMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugin.logging.Log;

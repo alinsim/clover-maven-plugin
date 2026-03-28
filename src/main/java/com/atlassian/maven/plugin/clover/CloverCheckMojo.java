@@ -19,8 +19,8 @@ package com.atlassian.maven.plugin.clover;
  * under the License.
  */
 
-import com.atlassian.clover.cfg.Percentage;
-import com.atlassian.clover.ant.tasks.CloverPassTask;
+import org.openclover.core.cfg.Percentage;
+import org.openclover.ant.tasks.CloverPassTask;
 import com.atlassian.maven.plugin.clover.internal.AbstractCloverMojo;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.plugins.annotations.LifecyclePhase;

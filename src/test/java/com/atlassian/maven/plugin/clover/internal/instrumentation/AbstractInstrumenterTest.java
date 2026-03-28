@@ -1,15 +1,15 @@
 package com.atlassian.maven.plugin.clover.internal.instrumentation;
 
-import com.atlassian.clover.cfg.instr.MethodContextDef;
-import com.atlassian.clover.cfg.instr.java.JavaInstrumentationConfig;
-import com.atlassian.clover.cmdline.CloverInstrArgProcessors;
+import org.openclover.core.cfg.instr.MethodContextDef;
+import org.openclover.core.cfg.instr.java.JavaInstrumentationConfig;
+import org.openclover.core.cmdline.CloverInstrArgProcessors;
 import com.atlassian.maven.plugin.clover.MethodWithMetricsContext;
 import com.atlassian.maven.plugin.clover.TestClass;
 import com.atlassian.maven.plugin.clover.TestMethod;
 import com.atlassian.maven.plugin.clover.TestSources;
 import org.junit.Test;
-import org.openclover.util.Lists;
-import org.openclover.util.Sets;
+import org.openclover.core.util.Lists;
+import org.openclover.core.util.Sets;
 
 import java.util.List;
 import java.util.Set;
@@ -21,21 +21,29 @@ import static org.junit.Assert.assertTrue;
 
 public class AbstractInstrumenterTest {
 
+    private static final String ABC = "abc";
+    private static final String GETTER = "getter";
+    private static final String GETTER_REGEXP = "public .* get\\(\\)";
+    private static final String MMC_FLAG = "-mmc";
+    private static final String TEST_SRC_DIR = "src/test/java";
+    private static final String TSC_FLAG = "-tsc";
+    private static final String TSM_FLAG = "-tsm";
+
     @Test
     public void testAddMethodWithMetricsContexts() {
         // test that MOJO's configuration is converted to proper arg line for CloverInstr
-        final List<String> parameters = Lists.newArrayList("abc");
+        final List<String> parameters = Lists.newArrayList(ABC);
         final Set<MethodWithMetricsContext> contexts = Sets.newHashSet(
-                new MethodWithMetricsContext("getter", "public .* get\\(\\)", 1, 2, 3, 4),
+                new MethodWithMetricsContext(GETTER, GETTER_REGEXP, 1, 2, 3, 4),
                 new MethodWithMetricsContext("setter", "public void set\\(.*\\)", 4, 5, 6, 7)
         );
         AbstractInstrumenter.addMethodWithMetricsContexts(parameters, contexts);
 
         assertThat(parameters, hasItems(
-                "abc",
-                "-mmc",
-                "getter;public .* get\\(\\);2;1;4;3",
-                "-mmc",
+                ABC,
+                MMC_FLAG,
+                GETTER + ";" + GETTER_REGEXP + ";2;1;4;3",
+                MMC_FLAG,
                 "setter;public void set\\(.*\\);5;4;7;6"));
 
         // double-check that it can be parsed by CloverInstr's argument parser
@@ -45,14 +53,14 @@ public class AbstractInstrumenterTest {
         JavaInstrumentationConfig config = new JavaInstrumentationConfig();
         CloverInstrArgProcessors.MethodWithMetricsContext.process(parametersArray, 1, config);
         assertThat(config.getMethodContexts().get(0), equalTo(
-                new MethodContextDef("getter", "public .* get\\(\\)", 2, 1, 4, 3)
+                new MethodContextDef(GETTER, GETTER_REGEXP, 2, 1, 4, 3)
         ));
     }
 
     @Test
     public void testAddTestSources() {
         // test that MOJO's configuration is converted to proper arg line for CloverInstr
-        final List<String> parameters = Lists.newArrayList("abc");
+        final List<String> parameters = Lists.newArrayList(ABC);
 
         final TestSources testSources = new TestSources();
         testSources.getIncludes().add("**/include/*One.java");
@@ -84,26 +92,26 @@ public class AbstractInstrumenterTest {
         testSources.getTestClasses().add(testClass2);
 
         // convert Maven's mojo argument to list of command line options
-        AbstractInstrumenter.addTestSources(parameters, testSources, "src/test/java");
+        AbstractInstrumenter.addTestSources(parameters, testSources, TEST_SRC_DIR);
 
         // check that we have args as expected
         assertThat(parameters, hasItems(
-                "abc",
+                ABC,
                 "-tsr",
-                "src/test/java",
+                TEST_SRC_DIR,
                 "-tsi",
                 "**/include/*One.java,**/include/two/**.java",
                 "-tse",
                 "**/include/exclude/**.java,**/deprecated/**.java",
-                "-tsc",
+                TSC_FLAG,
                 ";com.acme.*;TestSuite;SuperClass;",
-                "-tsm",
+                TSM_FLAG,
                 "test.*;;void;",
-                "-tsm",
+                TSM_FLAG,
                 ";Test;;",
-                "-tsc",
+                TSC_FLAG,
                 ".*IT;;;;test",
-                "-tsm",
+                TSM_FLAG,
                 ";;;test"
         ));
 

@@ -19,7 +19,7 @@ package com.atlassian.maven.plugin.clover;
  * under the License.
  */
 
-import com.atlassian.clover.cfg.Interval;
+import org.openclover.core.cfg.Interval;
 import com.atlassian.maven.plugin.clover.internal.AbstractCloverMojo;
 import com.atlassian.maven.plugin.clover.internal.AntPropertyHelper;
 import com.atlassian.maven.plugin.clover.internal.CloverConfiguration;

@@ -1,10 +1,10 @@
 package com.atlassian.maven.plugin.clover;
 
-import com.atlassian.clover.CloverNames;
-import com.atlassian.clover.Logger;
-import com.atlassian.clover.ant.tasks.CloverSnapshotTask;
-import com.atlassian.clover.optimization.Snapshot;
-import com.atlassian.clover.optimization.SnapshotPrinter;
+import org.openclover.runtime.CloverNames;
+import org.openclover.runtime.Logger;
+import org.openclover.ant.tasks.CloverSnapshotTask;
+import org.openclover.core.optimization.Snapshot;
+import org.openclover.core.optimization.SnapshotPrinter;
 import com.atlassian.maven.plugin.clover.internal.AbstractCloverMojo;
 import com.atlassian.maven.plugin.clover.internal.ConfigUtil;
 import org.apache.maven.plugin.MojoExecutionException;

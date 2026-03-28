@@ -1,6 +1,6 @@
 package com.atlassian.maven.plugin.clover;
 
-import com.atlassian.clover.ant.tasks.CloverSnapshotTask;
+import org.openclover.ant.tasks.CloverSnapshotTask;
 import org.apache.maven.plugin.MojoExecutionException;
 import org.apache.maven.project.MavenProject;
 import org.junit.Before;

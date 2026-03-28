@@ -4,7 +4,7 @@ import org.apache.maven.project.MavenProject;
 
 import java.io.File;
 
-import com.atlassian.clover.CloverNames;
+import org.openclover.runtime.CloverNames;
 
 /**
  * A helper class to manage configuration of the clover-maven-plugin
