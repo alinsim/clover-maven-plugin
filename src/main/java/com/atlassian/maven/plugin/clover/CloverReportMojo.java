@@ -20,6 +20,7 @@ package com.atlassian.maven.plugin.clover;
  */
 
 import org.openclover.core.cfg.Interval;
+import org.openclover.core.reporters.DirectReportGenerator;
 import com.atlassian.maven.plugin.clover.internal.AbstractCloverMojo;
 import com.atlassian.maven.plugin.clover.internal.AntPropertyHelper;
 import com.atlassian.maven.plugin.clover.internal.CloverConfiguration;
@@ -359,16 +360,34 @@ public class CloverReportMojo extends AbstractMojo implements MavenReport, Clove
     private void createAllReportTypes(final String database, final String titlePrefix) {
 
         final String outpath = outputDirectory.getAbsolutePath();
+
+        // Use DirectReportGenerator for HTML and XML — it loads per-test data correctly
+        final DirectReportGenerator directGenerator = new DirectReportGenerator();
+
         if (this.generateHtml) {
-            createReport(database, "html", titlePrefix, outpath, outpath, false);
-        }
-        if (this.generatePdf) {
-            createReport(database, "pdf", titlePrefix, outpath + "/clover.pdf", outpath + "/historical.pdf", true);
+            getLog().info("Generating Clover HTML report...");
+            DirectReportGenerator.Result result = directGenerator.generateHtmlReport(database, new File(outpath));
+            if (result.isSuccess()) {
+                getLog().info("HTML report generated. Test results: " + result.getTestCount());
+            } else {
+                getLog().warn("HTML report generation failed: " + result.getErrorMessage());
+            }
         }
         if (this.generateXml) {
-            createReport(database, "xml", titlePrefix, outpath + "/clover.xml", null, false);
+            getLog().info("Generating Clover XML report...");
+            DirectReportGenerator.Result result = directGenerator.generateXmlReport(database, new File(outpath + "/clover.xml"));
+            if (result.isSuccess()) {
+                getLog().info("XML report generated. Test results: " + result.getTestCount());
+            } else {
+                getLog().warn("XML report generation failed: " + result.getErrorMessage());
+            }
+        }
+        if (this.generatePdf) {
+            // PDF still uses Ant-based report (DirectReportGenerator doesn't support PDF yet)
+            createReport(database, "pdf", titlePrefix, outpath + "/clover.pdf", outpath + "/historical.pdf", true);
         }
         if (this.generateJson) {
+            // JSON still uses Ant-based report
             createReport(database, "json", titlePrefix, outpath, null, false);
         }
     } 
